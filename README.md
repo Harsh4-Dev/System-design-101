@@ -1,52 +1,146 @@
-# Inkwork
+<p align="center"><img src="docs/title.webp" alt="Inkwork: a stone arch opens onto a town drawn in ink" width="100%"></p>
 
-Build the internet by hand. It starts with two houses and one wire, and ends with three regions, undersea cables and halls
-of GPUs. One unbroken world, drawn in ink, different for every seed. 16 chapters, 8 commissions, 39 coding exercises in
-JavaScript or Python.
+<h3 align="center">Build the internet by hand.</h3>
 
-![The first town at night](preview.png)
+<p align="center">
+A game that teaches real system design, the part that college usually leaves out.<br>
+It starts with two houses and one wire. It ends with a system that spans the world.
+</p>
+
+<p align="center">
+<a href="#play">Play</a> &nbsp;·&nbsp;
+<a href="#how-it-teaches">How it teaches</a> &nbsp;·&nbsp;
+<a href="#what-you-learn">What you learn</a> &nbsp;·&nbsp;
+<a href="#put-it-online">Put it online</a> &nbsp;·&nbsp;
+<a href="#build-it">Build it</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/world-dark.webp">
+  <img src="docs/world-light.webp" alt="The finished world from far above: three shores joined by cables under the sea" width="100%">
+</picture>
+<p align="center"><sub>The finished world: three shores, joined by cables under the sea. Every seed grows a different land.</sub></p>
+
+<p align="center"><img src="docs/wire.svg" alt="" width="70%"></p>
+
+## How it teaches
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/step-dark.webp"><img src="docs/step-light.webp" alt="A step of the story beside a row of servers"></picture>
+<b>One step at a time.</b> A teacher explains each idea in plain words, then names it and tells you which standard, paper or book it comes from.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/inside-dark.webp"><img src="docs/inside-light.webp" alt="Inside a switch: messages move between four houses while a table fills up"></picture>
+<b>Look inside.</b> Every machine opens. Watch its parts move, then go deeper into any of them.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/code-dark.webp"><img src="docs/code-light.webp" alt="The code editor with a solved exercise"></picture>
+<b>Write it yourself.</b> 39 coding exercises in JavaScript or Python, with examples, tests, and hints when you get stuck.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/ask-dark.webp"><img src="docs/ask-light.webp" alt="A quick question about switches and routers, answered"></picture>
+<b>Check yourself.</b> Short questions, with the reason behind each answer. Real load runs through whatever you build, so you see at once if it holds.
+</td>
+</tr>
+</table>
+
+Prefer to lean back? Press **Watch**. The story then plays by itself like a course: it speaks, builds, opens the machines and
+writes the code. Pause it at any time and take over.
+
+<p align="center"><img src="docs/wire.svg" alt="" width="70%"></p>
 
 ## Play
 
-Double-click `start.cmd`, or run `node serve.mjs` and open <http://127.0.0.1:5173>.
+You need [Node.js](https://nodejs.org) and a browser with WebGL 2.
 
-- **Watch** on the first page (or the play button at the top) lets the story run by itself: it is read aloud, builds each
-  step, opens the machines and writes the code. Space pauses it. Do a step yourself at any time; it goes on afterwards.
-- Every step names the idea behind it and the standard, paper or book it comes from.
-- Drag from one machine to another to join them. Tap a machine for its options.
-- Tap the dot over a machine to look inside, then any part to go deeper.
-- Walk with WASD or the arrows, drag to look around, scroll to zoom.
-- The arch at the top left holds chapters, exercises, commissions and the world's seed.
-- `dev.cmd`, or `?dev` at the end of the address, shows the finished world with everything built and nothing hidden. It has
-  every chapter open and leaves your own game alone. H hides the page.
-- The page saves by itself. A link carries its world: `#seed=silver-arch-1983`. Add `?all` to open everything.
+```sh
+node serve.mjs
+```
 
-It needs a browser with WebGL 2 and WebAssembly. Fonts come from Google Fonts, and Python (Pyodide) from jsDelivr the first
-time it is chosen; without them the game still runs.
+Then open <http://127.0.0.1:5173>. On Windows you can double-click `start.cmd` instead.
+
+| | |
+| --- | --- |
+| **Join two machines** | Drag from one to the other |
+| **Change a machine** | Tap it |
+| **Look inside** | Tap the dot above it |
+| **Move around** | WASD or arrows to walk, drag to look, scroll to zoom |
+| **Chapters, exercises, seeds** | The arch at the top left |
+| **Story mode** | The play button at the top right, Space to pause |
+
+The game saves by itself. A link carries its world, for example `#seed=silver-arch-1983`.
+
+To see the finished world at once, open `dev.cmd` or add `?dev` to the address. Everything is built, every chapter is open,
+and your own game stays as it is.
+
+<p align="center"><img src="docs/wire.svg" alt="" width="70%"></p>
+
+## What you learn
+
+| | Chapter | Ideas |
+| ---: | --- | --- |
+| 1 | **One wire** | Bits, checksums, switches, routers, IP, TCP |
+| 2 | **Names and handshakes** | DNS, TLS, HTTP, QUIC, NAT |
+| 3 | **One big machine** | Queues, latency, event loops, bottlenecks, Little's law |
+| 4 | **Many small ones** | Load balancers, health checks, horizontal scaling |
+| 5 | **How machines ask** | REST, GraphQL, RPC, WebSocket, idempotence |
+| 6 | **The truth** | Databases, indexes, transactions, write-ahead logs |
+| 7 | **Remembering** | Caches, LRU, invalidation, thundering herds |
+| 8 | **Closer** | CDNs, object storage, consistent hashing, streaming |
+| 9 | **Boxes** | Containers, Kubernetes, autoscaling, canary releases |
+| 10 | **Two copies** | Replication, consensus, quorums, CAP |
+| 11 | **Cut in pieces** | Sharding, NoSQL, LSM trees, Bloom filters, two-phase commit |
+| 12 | **Later** | Queues, logs, the outbox, sagas |
+| 13 | **The door** | Gateways, rate limits, tokens, zero trust |
+| 14 | **When others fail** | Circuit breakers, tracing, error budgets, tail latency |
+| 15 | **Finding and guessing** | Search, column stores, GPUs, batching, embeddings, RAG |
+| 16 | **The whole world** | Regions, BGP, CRDTs, failover, chaos engineering |
+
+After that, eight people ask you to design something for them: short links, a chat, a feed, video, taxis, payments,
+a search engine and an assistant.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.webp">
+  <img src="docs/home-light.webp" alt="The home town at the end of the last chapter, full of machines" width="100%">
+</picture>
+<p align="center"><sub>Home, at the end of the last chapter.</sub></p>
+
+<p align="center"><img src="docs/wire.svg" alt="" width="70%"></p>
 
 ## Put it online
 
-`dist/` is the finished site: static files, relative paths, about 14 MB. It is meant to be committed.
+`dist/` is the finished site: plain files, about 15 MB.
 
-- **Vercel**: import the repository. `vercel.json` points at `dist/`; nothing is built there.
-- **GitHub Pages**: push to `main`, then choose *GitHub Actions* once under Settings, Pages. `.github/workflows/pages.yml` does the rest.
-- **Anywhere else**: upload the contents of `dist/`.
+- **Vercel**: import the repository. `vercel.json` already points at `dist/`.
+- **GitHub Pages**: choose *GitHub Actions* once under Settings, Pages. After that, every push to `main` puts it online.
+- **Anywhere else**: upload what is in `dist/`.
 
-## Build
+## Build it
 
-`bash build.sh` makes `dist/` again. It needs Rust with the `wasm32-unknown-unknown` target and `wasm-bindgen` 0.2.130
-(set `OFFLINE=` to let cargo fetch the one dependency). `bash tests/all.sh` runs every check; `quick` leaves out the browsers.
+Rust, compiled to WebAssembly, drawing with WebGL 2. You need the `wasm32-unknown-unknown` target and `wasm-bindgen` 0.2.130.
+
+```sh
+OFFLINE= bash build.sh        # makes dist/ again
+OFFLINE= bash tests/all.sh    # runs every check; add "quick" to leave out the browsers
+```
 
 | Where | What |
 | --- | --- |
-| `src/world.rs` | the land: coasts, rivers, mountains, towns, roads, monuments, all from the seed |
-| `src/physics.rs` | cables, falling machines, traffic, water, weather, the train |
-| `src/sim.rs`, `src/algos.rs` | the running system: load, queues, failures, balancers, caches |
-| `src/story.rs`, `data/` | chapters, machines, the library behind every part, the exercises |
-| `src/tell.rs`, `src/words.rs` | the story that plays and speaks by itself |
-| `src/live.rs`, `src/inside.rs` | the moving diagrams inside machines |
-| `src/render.rs`, `src/shaders/` | the ink: WebGL 2 |
-| `web/` | page, styles, the exercise runner and the finished pictures |
-| `art/` | the Blender models, and `pack.py`, which turns renders into `web/art` |
+| `src/world.rs` | The land: coasts, rivers, mountains, towns and monuments, all from the seed |
+| `src/physics.rs` | Cables, wind, water, weather, traffic and the train |
+| `src/sim.rs`, `src/algos.rs` | The running system: load, queues, failures, balancers, caches |
+| `src/story.rs`, `data/` | Chapters, machines, the pages inside them, the exercises |
+| `src/tell.rs`, `src/words.rs` | Story mode and its voice |
+| `src/live.rs`, `src/inside.rs` | The moving diagrams |
+| `src/render.rs`, `src/shaders/` | The ink |
+| `web/` | The page, its styles, the exercise runner and the finished pictures |
+| `art/` | The Blender models and the script that turns them into pictures |
 
-Textures on the models are CC0 scans from Poly Haven, listed in `art/textures/SOURCES.md`.
+## Thanks
+
+The textures on the models are CC0 scans from [Poly Haven](https://polyhaven.com), listed in `art/textures/SOURCES.md`.
+Python in the browser is [Pyodide](https://pyodide.org). The fonts come from [Google Fonts](https://fonts.google.com).
