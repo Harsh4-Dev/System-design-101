@@ -1,0 +1,2 @@
+in vec2 v; out vec4 o; uniform sampler2D uTex; uniform vec4 uCrop;      // four quarters of a picture become one texel: left light, right light, line and glow, cover
+void main() { vec2 q = v * uCrop.xy; if (q.x > 1. || q.y > 1.) { o = vec4(0., 0., .5, 0.); return; } q *= .5; o = vec4(texture(uTex, q).r, texture(uTex, q + vec2(.5, 0.)).r, texture(uTex, q + vec2(0., .5)).r, texture(uTex, q + .5).r); if (o.a < .008) o.a = 0.; }

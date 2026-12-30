@@ -1,0 +1,11 @@
+in vec2 v; out vec4 o; uniform sampler2DArray uP; uniform vec4 uNear, uStreet; uniform float uOpen, uReady;       // each: zoom, move x, y, layer
+vec4 look(vec4 k, vec2 s) { vec2 q = s / (uView.y * 1.6) * 1.0; float a = uView.x / uView.y; if (a > 1.6) q = s / uView.x; q = q / k.x + k.yz; vec2 uv = q * vec2(1., 1.) + vec2(.5, .3125); vec2 c = clamp(uv, vec2(.0006), vec2(.9994, .6244)); vec4 t = texture(uP, vec3(c * 1920. / 2048., k.w)); if (uv.x != c.x || uv.y != c.y) t = vec4(.93, .93, .5, 1.); return t; }
+void main() {
+  vec2 s = (vec2(v.x, 1. - v.y) - .5) * uView; vec4 n = look(uNear, s), f = look(uStreet, s); float sky = fb(s * .006 + 3.) * .10 + n1(s * .8) * .015;
+  float ink = mix(f.r, f.g, uSun), line = clamp(1. - 2. * f.b, 0., 1.), gl = clamp(2. * f.b - 1., 0., 1.); float street = .968 * (1. - (1. - (1. - ink) * (1. - line * .85))) + .035; street = mix(street, .06 + street * .20, uDark) + gl * mix(.2, .95, uDark); float open = smoothstep(.0, .25, uOpen * 1.6 - fb(s * .02) * .6 - (1. - f.a) * -.12);
+  f.a *= 1. - smoothstep(.02, .2, uOpen); float air = mix(.968 - sky, .05 + sky * .4, uDark), back = mix(air, street, f.a), ba = 1. - open;
+  ink = mix(n.r, n.g, uSun); line = clamp(1. - 2. * n.b, 0., 1.); gl = clamp(2. * n.b - 1., 0., 1.); float wall = .968 * (1. - ink) * (1. - line * .85) + .03; wall = mix(wall, .02 + wall * .55, uDark); float hal = exp(-length((s - (vec2(.5, .115) - vec2(.5, .3125) - uNear.yz) * uNear.x * max(uView.x, uView.y * 1.6)) / uView.y) * 5.); wall = wall * (1. + hal * (.5 + 1.6 * uDark)) + gl;
+  vec2 at = s / (uView.x > uView.y * 1.6 ? uView.x : uView.y * 1.6) / uNear.x + uNear.yz + vec2(.5, .3125);   // the lamp post and the bicycle stand in the doorway: they go with the street, never into the town
+  float post = max(smoothstep(.522, .528, at.x) * (1. - smoothstep(.566, .572, at.x)) * smoothstep(.140, .148, at.y), smoothstep(.530, .550, at.x) * (1. - smoothstep(.588, .612, at.x)) * smoothstep(.350, .368, at.y)) * (1. - smoothstep(.414, .448, at.y));
+  float na = n.a * (1. - post * smoothstep(.0, .12, uOpen)) * (1. - smoothstep(.46, .66, uOpen)); float a = na + (1. - na) * ba; o = vec4(vec3(min(wall, 1.) * na + back * (1. - na) * ba), a) * uReady;
+}

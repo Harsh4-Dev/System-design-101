@@ -1,0 +1,3 @@
+layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; // x, y, z, size in world px / shape, direction on screen, strength / seed, age, -, -
+out vec2 p; flat out vec4 D; flat out vec4 E;
+void main() { p = (vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.) * 2.4; D = a1; E = a2; float k = a1.x < 7.5 ? max(uCam.z, .42) / uCam.z : 1.; vec2 w = vec2((a0.x - a0.y) * 64., (a0.x + a0.y) * 32. - a0.z * UP); gl_Position = place(w + p * a0.w * k); gl_Position.z = depthOf(deep(a0.x + a0.y + (a1.x > 12.5 ? p.y * a0.w * k / 32. : 0.), a0.z) + (a1.x < 7.5 ? .5 : .2)) * 2. - 1.; }

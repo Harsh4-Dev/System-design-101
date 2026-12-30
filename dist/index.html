@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inkwork</title>
+<meta name="description" content="Build the internet by hand, from one wire to the whole world.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3Epath{fill:%23111}@media(prefers-color-scheme:dark){path{fill:%23f4f4f4}}%3C/style%3E%3Cpath d='M4 29V15a12 12 0 0 1 24 0v14h-6V15a6 6 0 0 0-12 0v14z'/%3E%3C/svg%3E">
+<link rel="modulepreload" href="inkwork.js?v=85a11e60">
+<link rel="stylesheet" href="ui.css?v=85a11e60">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;500&family=Zen+Antique+Soft&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+<canvas id="world" aria-label="The world you are building"></canvas>
+<div id="pins"></div>
+<div id="ui">
+<button type="button" id="menu" class="round off" data-do="menu" data-fade glass aria-label="Chapters and settings"></button>
+<button type="button" id="theme" class="round off" data-do="theme" data-fade glass aria-label="Light or dark"></button>
+<button type="button" id="tell" class="round off" data-do="tell" data-fade glass></button>
+<button type="button" id="sound" class="round off" data-do="sound" data-fade glass></button>
+<section id="voice" class="off" data-fade glass aria-live="polite"></section>
+<div id="dials" class="off" data-fade glass></div>
+<nav id="dock" class="off" data-fade glass aria-label="Things to place"></nav>
+<aside id="card" class="off" data-fade glass></aside>
+<section id="book" class="off" data-fade glass></section>
+<div id="inside" class="off" role="dialog"></div>
+<div id="dev" class="off" data-fade glass></div>
+<div id="leaf" class="off"></div>
+<div id="name" class="off" aria-live="polite"></div>
+<div id="title"><h1>Inkwork</h1><div class="in"><div id="load"><i></i></div></div></div>
+</div>
+<noscript>This game needs JavaScript and WebAssembly.</noscript>
+<script type="module">
+import init, { ink } from './inkwork.js?v=85a11e60';
+window.ink = ink;
+// pictures are unpacked away from the main thread, three at a time, so that the page keeps moving while they come in
+const line = []; let busy = 0;
+const get = async (u, half) => { const r = await fetch(u); if (!r.ok) throw r.status; const b = await r.blob(), o = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+  try { return await createImageBitmap(b, half ? { ...o, resizeWidth: 2048, resizeQuality: 'medium' } : o); } catch { const i = new Image(); i.src = u; await i.decode(); return i; } };
+const pump = () => { while (busy < 3 && line.length) { const [u, half, ok, no] = line.shift(); busy++; get(u, half).then(ok, no).finally(() => { busy--; pump(); }); } };
+window.picture = (u, half) => new Promise((ok, no) => { line.push([u, half, ok, no]); pump(); });
+init({ module_or_path: 'inkwork_bg.wasm?v=85a11e60' }).catch((e) => { const o = document.createElement('div'); o.id = 'oops'; o.textContent = 'The game could not start. ' + (e?.message ?? e); document.body.append(o); });
+</script>
+</body>
+</html>

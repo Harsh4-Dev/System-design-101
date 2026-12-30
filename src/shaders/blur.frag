@@ -1,0 +1,2 @@
+in vec2 v; out vec4 o; uniform sampler2D uTex; uniform vec2 uStep;
+void main() { vec3 c = texture(uTex, v).rgb * .1964; c += (texture(uTex, v + uStep * 1.411).rgb + texture(uTex, v - uStep * 1.411).rgb) * .2969; c += (texture(uTex, v + uStep * 3.294).rgb + texture(uTex, v - uStep * 3.294).rgb) * .0945; c += (texture(uTex, v + uStep * 5.176).rgb + texture(uTex, v - uStep * 5.176).rgb) * .0104; o = vec4(c, 1.); }
