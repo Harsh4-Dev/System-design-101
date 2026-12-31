@@ -10,9 +10,7 @@ It starts with two houses and one wire. It ends with a system that spans the wor
 <p align="center">
 <a href="#play">Play</a> &nbsp;·&nbsp;
 <a href="#how-it-teaches">How it teaches</a> &nbsp;·&nbsp;
-<a href="#what-you-learn">What you learn</a> &nbsp;·&nbsp;
-<a href="#put-it-online">Put it online</a> &nbsp;·&nbsp;
-<a href="#build-it">Build it</a>
+<a href="#what-you-learn">What you learn</a>
 </p>
 
 <picture>
@@ -74,9 +72,6 @@ Then open <http://127.0.0.1:5173>. On Windows you can double-click `start.cmd` i
 
 The game saves by itself. A link carries its world, for example `#seed=silver-arch-1983`.
 
-To see the finished world at once, open `dev.cmd` or add `?dev` to the address. Everything is built, every chapter is open,
-and your own game stays as it is.
-
 <p align="center"><img src="docs/wire.svg" alt="" width="70%"></p>
 
 ## What you learn
@@ -108,39 +103,3 @@ a search engine and an assistant.
   <img src="docs/home-light.webp" alt="The home town at the end of the last chapter, full of machines" width="100%">
 </picture>
 <p align="center"><sub>Home, at the end of the last chapter.</sub></p>
-
-<p align="center"><img src="docs/wire.svg" alt="" width="70%"></p>
-
-## Put it online
-
-`dist/` is the finished site: plain files, about 15 MB.
-
-- **Vercel**: import the repository. `vercel.json` already points at `dist/`.
-- **GitHub Pages**: choose *GitHub Actions* once under Settings, Pages. After that, every push to `main` puts it online.
-- **Anywhere else**: upload what is in `dist/`.
-
-## Build it
-
-Rust, compiled to WebAssembly, drawing with WebGL 2. You need the `wasm32-unknown-unknown` target and `wasm-bindgen` 0.2.130.
-
-```sh
-OFFLINE= bash build.sh        # makes dist/ again
-OFFLINE= bash tests/all.sh    # runs every check; add "quick" to leave out the browsers
-```
-
-| Where | What |
-| --- | --- |
-| `src/world.rs` | The land: coasts, rivers, mountains, towns and monuments, all from the seed |
-| `src/physics.rs` | Cables, wind, water, weather, traffic and the train |
-| `src/sim.rs`, `src/algos.rs` | The running system: load, queues, failures, balancers, caches |
-| `src/story.rs`, `data/` | Chapters, machines, the pages inside them, the exercises |
-| `src/tell.rs`, `src/words.rs` | Story mode and its voice |
-| `src/live.rs`, `src/inside.rs` | The moving diagrams |
-| `src/render.rs`, `src/shaders/` | The ink |
-| `web/` | The page, its styles, the exercise runner and the finished pictures |
-| `art/` | The Blender models and the script that turns them into pictures |
-
-## Thanks
-
-The textures on the models are CC0 scans from [Poly Haven](https://polyhaven.com), listed in `art/textures/SOURCES.md`.
-Python in the browser is [Pyodide](https://pyodide.org). The fonts come from [Google Fonts](https://fonts.google.com).
